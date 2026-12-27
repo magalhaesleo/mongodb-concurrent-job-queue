@@ -2,6 +2,8 @@
 
   mongodb.concurrentjobqueue.worker:
     image: mongodb.concurrentjobqueue.worker
+    environment:
+      - DOTNET_ENVIRONMENT=Development
     build:
       context: .
       dockerfile: src/MongoDB.ConcurrentJobQueue.Worker/Dockerfile

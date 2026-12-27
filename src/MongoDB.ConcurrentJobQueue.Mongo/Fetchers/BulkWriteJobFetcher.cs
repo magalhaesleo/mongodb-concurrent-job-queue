@@ -12,7 +12,7 @@ public class BulkWriteJobFetcher(
     IOptions<JobFetcherOptions> options) : IJobFetcher
 {
     
-    public async Task<IEnumerable<Job>> FetchJobs(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Job>> FetchJobs(CancellationToken cancellationToken)
     {
         var collection = mongoDatabase.GetCollection<Job>("jobs");
 
