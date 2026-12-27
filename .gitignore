@@ -161,6 +161,8 @@ $tf/
 _ReSharper*/
 *.[Rr]e[Ss]harper
 *.DotSettings.user
+riderModule.iml
+.idea
 
 # TeamCity is a build add-in
 _TeamCity*

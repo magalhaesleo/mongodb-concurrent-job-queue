@@ -1,0 +1,7 @@
+﻿services:
+
+  mongodb.concurrentjobqueue.worker:
+    image: mongodb.concurrentjobqueue.worker
+    build:
+      context: .
+      dockerfile: src/MongoDB.ConcurrentJobQueue.Worker/Dockerfile

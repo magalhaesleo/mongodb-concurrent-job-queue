@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Project Path="src/MongoDB.ConcurrentJobQueue.Core/MongoDB.ConcurrentJobQueue.Core.csproj" />
+  <Project Path="src/MongoDB.ConcurrentJobQueue.Mongo/MongoDB.ConcurrentJobQueue.Mongo.csproj" />
+  <Project Path="src/MongoDB.ConcurrentJobQueue.Worker/MongoDB.ConcurrentJobQueue.Worker.csproj" />
+</Solution>

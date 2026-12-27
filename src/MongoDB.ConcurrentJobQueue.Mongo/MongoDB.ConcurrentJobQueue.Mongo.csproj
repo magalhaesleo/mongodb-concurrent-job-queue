@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk" >
+  <ItemGroup>
+    <ProjectReference Include="..\MongoDB.ConcurrentJobQueue.Core\MongoDB.ConcurrentJobQueue.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Content Include="..\..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\MongoDB.ConcurrentJobQueue.Core\MongoDB.ConcurrentJobQueue.Core.csproj" />
+      <ProjectReference Include="..\MongoDB.ConcurrentJobQueue.Mongo\MongoDB.ConcurrentJobQueue.Mongo.csproj" />
+    </ItemGroup>
+
+</Project>
