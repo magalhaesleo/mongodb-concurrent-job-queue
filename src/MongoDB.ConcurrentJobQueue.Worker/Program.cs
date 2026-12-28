@@ -16,7 +16,7 @@ public static class Program
         {
             var connectionString = builder.Configuration.GetConnectionString("mongo");
             var mongoUrl = new MongoUrl(connectionString);
-            var client = new  MongoClient(mongoUrl);
+            var client = new MongoClient(mongoUrl);
             return client.GetDatabase(mongoUrl.DatabaseName);
         });
         builder.Services.AddScoped<IJobFetcher, BulkWriteJobFetcher>();

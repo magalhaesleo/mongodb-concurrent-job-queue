@@ -25,7 +25,7 @@ public class BulkWriteJobFetcher(
             "$$NOW"
         }));
 
-        var filter = Builders<Job>.Filter.Eq(x => x.Status, JobStatus.Processing) |
+        var filter = Builders<Job>.Filter.Eq(x => x.Status, JobStatus.Pending) |
                      (
                          Builders<Job>.Filter.Eq(x => x.Status, JobStatus.Processing) &
                          isExpired
