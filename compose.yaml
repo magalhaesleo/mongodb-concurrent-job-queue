@@ -3,8 +3,8 @@
   worker:
     image: mongodb.concurrentjobqueue.worker
     environment:
-      - DOTNET_ENVIRONMENT=Development
-      - ConnectionStrings__mongo=mongodb://mongodb:27017/ConcurrentJobQueue?directConnection=true
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__mongo: mongodb://mongodb:27017/ConcurrentJobQueue?directConnection=true
     build:
       context: .
       dockerfile: src/MongoDB.ConcurrentJobQueue.Worker/Dockerfile
@@ -23,10 +23,13 @@
     command: ["--replSet", "rs0", "--bind_ip_all"]
     healthcheck:
       test: >
-        mongosh --eval "try { rs.status().ok } catch(e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+        mongosh --eval "try { rs.status().ok } catch(err) { }" --quiet
       interval: 5s
       timeout: 10s
       retries: 5
       start_period: 10s
     volumes:
-      - ./scripts:/scripts:ro
+      - ./scripts/rs-initiate.js:/docker-entrypoint-initdb.d/01_rs-initiate.js:ro
+      - ./scripts/seed.js:/docker-entrypoint-initdb.d/02_seed.js:ro
+    environment:
+      MONGO_INITDB_DATABASE: ConcurrentJobQueue

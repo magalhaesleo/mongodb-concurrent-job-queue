@@ -1,6 +1,4 @@
-﻿use ("ConcurrentJobQueue");
-
-const collection = db.jobs;
+﻿const collection = db.jobs;
 
 const totalDocuments = 1_000_000;
 const batchSize = 10_000;
