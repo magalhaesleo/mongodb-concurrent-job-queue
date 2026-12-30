@@ -8,13 +8,15 @@ public partial class JobProcessor(
     IJobRepository jobRepository,
     ILogger<JobProcessor> logger) : IJobProcessor
 {
-    public async Task Process(IReadOnlyList<Job> jobs, CancellationToken cancellationToken)
+    public async Task<long> Process(IReadOnlyList<Job> jobs, CancellationToken cancellationToken)
     {
         LogProcessingJobs(jobs.Count);
         
         var modifiedCount = await jobRepository.CompleteJobs(jobs, cancellationToken);
         
         LogJobsProcessedCount(modifiedCount);
+        
+        return modifiedCount;
     }
 
     [LoggerMessage(LogLevel.Information, "Processing {JobCount} jobs")]

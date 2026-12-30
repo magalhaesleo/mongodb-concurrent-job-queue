@@ -18,47 +18,18 @@ public class BulkWriteJobFetcher(
 
         var lockId = ObjectId.GenerateNewId();
         var jobFetcherOptions = options.Value;
+        var now = DateTime.UtcNow;
 
-        FilterDefinition<Job> isExpired = new BsonDocument("$expr", new BsonDocument("$lt", new BsonArray
-        {
-            $"${nameof(Job.LockExpiresAt)}",
-            "$$NOW"
-        }));
+        var filter = Builders<Job>.Filter
+            .Where(x => x.Status == JobStatus.Pending ||
+                        (x.Status == JobStatus.Processing && x.LockExpiresAt < now));
 
-        var filter = Builders<Job>.Filter.Eq(x => x.Status, JobStatus.Pending) |
-                     (
-                         Builders<Job>.Filter.Eq(x => x.Status, JobStatus.Processing) &
-                         isExpired
-                     );
-
-        var pipeline = new BsonDocument[]
-        {
-            new("$set", new BsonDocument
-            {
-                { nameof(Job.Status), JobStatus.Processing },
-                { nameof(Job.WorkerId), Environment.MachineName },
-                { nameof(Job.LockId), lockId },
-                { nameof(Job.LockedAt), new BsonString("$$NOW") },
-            }),
-            new("$set", new BsonDocument
-            {
-                {
-                    nameof(Job.LockExpiresAt), new BsonDocument
-                    {
-                        {
-                            "$dateAdd", new BsonDocument
-                            {
-                                { "startDate", $"${nameof(Job.LockedAt)}" },
-                                { "unit", "minute" },
-                                { "amount", jobFetcherOptions.LockExpirationIntervalInMinutes }
-                            }
-                        }
-                    }
-                }
-            })
-        };
-
-        var update = Builders<Job>.Update.Pipeline(pipeline);
+        var update = Builders<Job>.Update
+            .Set(x => x.Status, JobStatus.Processing)
+            .Set(x => x.WorkerId, Environment.MachineName)
+            .Set(x => x.LockId, lockId)
+            .Set(x => x.LockedAt, now)
+            .Set(x => x.LockExpiresAt, now.AddMinutes(jobFetcherOptions.LockExpirationIntervalInMinutes));
 
         var batchSize = jobFetcherOptions.BatchSize;
 

@@ -1,4 +1,6 @@
-﻿const collection = db.jobs;
+﻿use ("ConcurrentJobQueue");
+
+const collection = db.jobs;
 
 const totalDocuments = 1_000_000;
 const batchSize = 10_000;
@@ -45,4 +47,4 @@ if (documents.length > 0) {
 
 print(`Finished! Total inserted: ${inserted}`);
 
-db.jobs.createIndex({ Status: 1 });
+db.jobs.createIndex({ Status: 1, LockExpiresAt: 1 });

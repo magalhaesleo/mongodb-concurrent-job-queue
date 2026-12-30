@@ -2,10 +2,13 @@
 
 namespace MongoDB.ConcurrentJobQueue.Worker;
 
-public class Worker(IServiceScopeFactory serviceScopeFactory) : BackgroundService
+public partial class Worker(
+    IServiceScopeFactory serviceScopeFactory,
+    ILogger<Worker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        long totalProcessed = 0;
         while (!stoppingToken.IsCancellationRequested)
         {
             using var scope = serviceScopeFactory.CreateScope();
@@ -16,7 +19,8 @@ public class Worker(IServiceScopeFactory serviceScopeFactory) : BackgroundServic
 
             if (jobs.Count != 0)
             {
-                await jobProcessor.Process(jobs, stoppingToken);
+                totalProcessed += await jobProcessor.Process(jobs, stoppingToken);
+                LogTotalProcessed(totalProcessed);
                 continue;
             }
             
@@ -29,4 +33,7 @@ public class Worker(IServiceScopeFactory serviceScopeFactory) : BackgroundServic
             }
         }
     }
+
+    [LoggerMessage(LogLevel.Information, "Total processed {TotalProcessed}")]
+    partial void LogTotalProcessed(long totalProcessed);
 }

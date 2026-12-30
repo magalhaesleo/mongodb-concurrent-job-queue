@@ -1,7 +1,6 @@
 ﻿services:
 
   worker:
-    container_name: worker
     image: mongodb.concurrentjobqueue.worker
     environment:
       - DOTNET_ENVIRONMENT=Development
@@ -9,6 +8,12 @@
     build:
       context: .
       dockerfile: src/MongoDB.ConcurrentJobQueue.Worker/Dockerfile
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    deploy:
+      mode: replicated
+      replicas: 3
       
   mongodb:
     image: mongo:8.3
@@ -23,3 +28,5 @@
       timeout: 10s
       retries: 5
       start_period: 10s
+    volumes:
+      - ./scripts:/scripts:ro
