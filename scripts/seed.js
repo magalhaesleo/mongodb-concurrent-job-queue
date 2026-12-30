@@ -4,7 +4,6 @@ const totalDocuments = 1_000_000;
 const batchSize = 10_000;
 
 const pendingPercentage = 80;
-const processingPercentage = 20;
 
 const now = new Date();
 
@@ -29,7 +28,7 @@ for (let i = 0; i < totalDocuments; i++) {
     });
 
     if (documents.length >= batchSize) {
-        db.jobs.insertMany(documents, { ordered: false });
+        collection.insertMany(documents, { ordered: false });
 
         inserted += documents.length;
         documents = [];
@@ -39,10 +38,10 @@ for (let i = 0; i < totalDocuments; i++) {
 }
 
 if (documents.length > 0) {
-    db.jobs.insertMany(documents, { ordered: false });
+    collection.insertMany(documents, { ordered: false });
     inserted += documents.length;
 }
 
 print(`Finished! Total inserted: ${inserted}`);
 
-db.jobs.createIndex({ Status: 1, LockExpiresAt: 1 });
+collection.createIndex({ Status: 1, LockExpiresAt: 1 });
