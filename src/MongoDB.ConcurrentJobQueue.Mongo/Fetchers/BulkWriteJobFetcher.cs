@@ -14,7 +14,7 @@ public class BulkWriteJobFetcher(
     
     public async Task<IReadOnlyList<Job>> FetchJobs(CancellationToken cancellationToken)
     {
-        var collection = mongoDatabase.GetCollection<Job>("jobs");
+        var collection = mongoDatabase.GetCollection<Job>(Job.CollectionName);
 
         var lockId = ObjectId.GenerateNewId();
         var jobFetcherOptions = options.Value;

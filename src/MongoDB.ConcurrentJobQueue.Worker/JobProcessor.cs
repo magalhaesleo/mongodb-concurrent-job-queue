@@ -4,14 +4,22 @@ using MongoDB.ConcurrentJobQueue.Core.Models;
 
 namespace MongoDB.ConcurrentJobQueue.Worker;
 
-public partial class JobProcessor(ILogger<JobProcessor> logger) : IJobProcessor
+public partial class JobProcessor(
+    IJobRepository jobRepository,
+    ILogger<JobProcessor> logger) : IJobProcessor
 {
-    public Task Process(Job job, CancellationToken token)
+    public async Task Process(IReadOnlyList<Job> jobs, CancellationToken cancellationToken)
     {
-        LogProcessingJob(job.Id);
-        return Task.CompletedTask;
+        LogProcessingJobs(jobs.Count);
+        
+        var modifiedCount = await jobRepository.CompleteJobs(jobs, cancellationToken);
+        
+        LogJobsProcessedCount(modifiedCount);
     }
 
-    [LoggerMessage(LogLevel.Information, "Processing job {JobId}")]
-    partial void LogProcessingJob(ObjectId jobId);
+    [LoggerMessage(LogLevel.Information, "Processing {JobCount} jobs")]
+    partial void LogProcessingJobs(int jobCount);
+
+    [LoggerMessage(LogLevel.Information, "Jobs processed: {Count}")]
+    partial void LogJobsProcessedCount(long count);
 }

@@ -1,6 +1,7 @@
 ﻿using MongoDB.ConcurrentJobQueue.Core.Abstractions;
 using MongoDB.ConcurrentJobQueue.Core.Options;
 using MongoDB.ConcurrentJobQueue.Mongo.Fetchers;
+using MongoDB.ConcurrentJobQueue.Mongo.Repositories;
 using MongoDB.Driver;
 
 namespace MongoDB.ConcurrentJobQueue.Worker;
@@ -21,6 +22,7 @@ public static class Program
         });
         builder.Services.AddScoped<IJobFetcher, BulkWriteJobFetcher>();
         builder.Services.AddScoped<IJobProcessor, JobProcessor>();
+        builder.Services.AddScoped<IJobRepository, JobRepository>();
 
         var host = builder.Build();
         await host.RunAsync();

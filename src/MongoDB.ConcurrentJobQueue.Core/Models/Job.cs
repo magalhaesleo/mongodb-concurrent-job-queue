@@ -4,6 +4,7 @@ namespace MongoDB.ConcurrentJobQueue.Core.Models;
 
 public class Job
 {
+    public const string CollectionName = "jobs";
     public ObjectId Id { get; set; }
     public required JobStatus Status { get; init; }
     public required string WorkerId { get; init; }

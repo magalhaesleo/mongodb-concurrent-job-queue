@@ -16,10 +16,7 @@ public class Worker(IServiceScopeFactory serviceScopeFactory) : BackgroundServic
 
             if (jobs.Count != 0)
             {
-                await Parallel.ForEachAsync(jobs, stoppingToken, async (job, token) =>
-                {
-                    await jobProcessor.Process(job, token);
-                });
+                await jobProcessor.Process(jobs, stoppingToken);
                 continue;
             }
             

@@ -4,5 +4,5 @@ namespace MongoDB.ConcurrentJobQueue.Core.Abstractions;
 
 public interface IJobProcessor
 {
-    Task Process(Job job, CancellationToken token);
+    Task Process(IReadOnlyList<Job> jobs, CancellationToken cancellationToken);
 }

@@ -3,5 +3,7 @@
 public enum JobStatus
 {
     Pending,
-    Processing
+    Processing,
+    Completed,
+    Failed,
 }
